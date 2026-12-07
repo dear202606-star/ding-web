@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乱世王者 · 近战骑单打 · 点击式配置提升谱系</title>
+<style>
+:root{--bg:#0d1117;--panel:#161d2b;--panel2:#1c2537;--line:#2b3852;--gold:#e8c15a;--red:#ff7b7b;--green:#6fe3a5;--blue:#6fb7ff;--purple:#c39bff;--txt:#dde4f0;--sub:#8fa0bd;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7;padding:22px 14px 90px;}
+.wrap{max-width:1080px;margin:0 auto;}
+header{border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:20px;}
+h1{font-size:24px;color:var(--gold);}
+.meta{color:var(--sub);font-size:13px;margin-top:6px;}
+h2{font-size:19px;color:var(--gold);margin:30px 0 12px;padding-left:10px;border-left:4px solid var(--gold);}
+p{margin:6px 0;}
+.tag{display:inline-block;padding:0 8px;border-radius:20px;font-size:12px;font-weight:bold;margin-right:5px;white-space:nowrap;}
+.p0{background:#43201f;color:#ff9b9b;border:1px solid #8a4040;}
+.p1{background:#423a1c;color:#ffd97a;border:1px solid #8a7440;}
+.p2{background:#1c3346;color:#8fd0ff;border:1px solid #40708a;}
+.ok{background:#1c3d2b;color:#8affc0;border:1px solid #408a5e;}
+.new{background:#3a2246;color:#d9a8ff;border:1px solid #7a4a9a;}
+.warn{color:var(--red);font-weight:bold;}
+.good{color:var(--green);font-weight:bold;}
+.gold{color:var(--gold);font-weight:bold;}
+.sub{color:var(--sub);font-size:13px;}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;}
+th{background:var(--panel2);color:var(--gold);text-align:left;padding:8px;border:1px solid var(--line);white-space:nowrap;}
+td{padding:7px 8px;border:1px solid var(--line);vertical-align:top;}
+ul,ol{padding-left:20px;margin:6px 0;}
+li{margin:4px 0;}
+.note{background:#1d2740;border-left:4px solid var(--blue);padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;}
+.danger{background:#2c1e22;border-left:4px solid var(--red);padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;}
+/* 可点击谱系 */
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden;}
+details[open]{border-color:#3d5078;}
+summary{cursor:pointer;padding:12px 16px;font-size:15px;font-weight:bold;display:flex;align-items:center;gap:8px;list-style:none;user-select:none;}
+summary::-webkit-details-marker{display:none;}
+summary::before{content:"▸";color:var(--gold);transition:transform .15s;flex:none;}
+details[open]>summary::before{transform:rotate(90deg);}
+summary:hover{background:var(--panel2);}
+.body{padding:4px 18px 16px;border-top:1px solid var(--line);}
+details details{background:var(--panel2);margin:8px 0;}
+details details summary{font-size:14px;padding:9px 13px;}
+.bar{height:8px;background:#232f49;border-radius:6px;overflow:hidden;margin:4px 0 8px;max-width:420px;}
+.bar i{display:block;height:100%;border-radius:6px;}
+.b-red i{background:linear-gradient(90deg,#c0392b,#ff7b7b);}
+.b-gold i{background:linear-gradient(90deg,#a8842e,#ffd97a);}
+.b-green i{background:linear-gradient(90deg,#2e8a55,#8affc0);}
+.kpirow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0;}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;}
+.kpi .n{font-size:20px;font-weight:bold;color:var(--gold);}
+.kpi .l{font-size:12px;color:var(--sub);}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.tabs button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-weight:bold;}
+.tabs button.on{background:#3d331a;color:var(--gold);border-color:var(--gold);}
+.plan{display:none;}
+.plan.on{display:block;}
+code{background:#232d44;padding:1px 6px;border-radius:4px;font-size:13px;color:#ffd97a;}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font-size:12px;}
+footer a{color:var(--blue);text-decoration:none;word-break:break-all;}
+/* 移动端适配 */
+@media (max-width:640px){
+  body{padding:14px 8px 70px;}
+  h1{font-size:20px;}
+  h2{font-size:17px;}
+  summary{font-size:14px;padding:14px 12px;line-height:1.5;flex-wrap:wrap;}
+  .body{padding:4px 12px 14px;}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13px;}
+  th,td{padding:6px;}
+  .kpirow{grid-template-columns:repeat(2,1fr);}
+  .tabs button{flex:1 1 100%;padding:12px;font-size:14px;}
+  .tag{margin-bottom:2px;}
+  .note,.danger{font-size:13px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>近战骑单打 · 点击式配置提升谱系</h1>
+<div class="meta">姚刚 ｜ 尉迟恭＋白起（120级·飞升·星卉5星）｜ 鸿蒙14骑 ｜ 2026-12-07 更新：新增奇谋顺序讲究 ｜ 点击任意条目展开配置与提升方法</div>
+<div class="meta">对标口径：服务器顶级近战骑单打号。三围你已封顶，<b>顶级号的差距全在"穿透、触发、概率、乘区"四类词条</b>。本版已用15张新截图交叉审查，修正了上一版3处误判。</div>
+</header>
+
+<h2>① 交叉审查结论（先纠错，再提升）</h2>
+<div class="note">
+<b>上一版误判，本版修正：</b>
+<ul>
+<li><span class="good">✔ 技能已毕业</span>：突袭48%＋玄甲骑＋强袭58%＋勇冠三军（暴击29.53%）全部在装且高等级——"换玄甲骑"建议作废。</li>
+<li><span class="good">✔ 功法自选位正确</span>：振霄黑槊＝追击功法发动概率＋65.09%（就是发动率功法）；雷蹄贯阵＝每层暴击率＋7.5%（就是暴击功法）——"换战意凌云"建议作废，<b>不要换</b>。</li>
+<li><span class="good">✔ 星卉已满</span>：双将5紫星＝星卉5星满阶（满阶星卉额外加武艺功法伤害/发动概率），此线毕业。</li>
+</ul>
+<b>新截图暴露的真缺口（上一版没看到的）：</b>
+<ul>
+<li><span class="warn">✘ 尉迟恭计略功法第2槽空着</span>（白起已装2个，尉迟恭只装1个）——白送的槽位没吃。</li>
+<li><span class="warn">✘ 飞升头衔18级、境界九霄VI</span>——头衔主/副效果直接给功法发动频率＋暴击伤害，是2026年新版本核心养成线，还有大空间。</li>
+<li><span class="warn">✘ 法宝附加词条大量防御/生命/克制类</span>——官方明确输出兵种优先怒气伤害、斗志、攻击、增伤、无视防御词条，你的6件法宝里防御生命词条占了一半。</li>
+<li><span class="warn">✘ 觉醒通宝帅旗仅＋39.38%/32.97%伤害</span>——兵符/玉佩/印信都150%+，帅旗（伤害）和头冠（怒气伤害）明显偏薄，品质/等级没拉齐。</li>
+<li><span class="warn">✘ 建筑扩建（2026新玩法）未见养成痕迹</span>——扩建祭坛给全兵种三维＋最终伤害，扩建集市给无视伤害/减伤，正对你两大短板。</li>
+<li><span class="warn">✘ 伏羲古阵未见截图</span>——怒气、斗志、兵种克制稀有属性来源，需核实。</li>
+</ul>
+</div>
+
+<h2>② 面板速览（红=短板 金=可提升 绿=毕业）</h2>
+<div class="kpirow">
+<div class="kpi"><div class="n" style="color:var(--green)">25478%</div><div class="l">攻击 · 毕业</div></div>
+<div class="kpi"><div class="n" style="color:var(--red)">59.5%</div><div class="l">暴击率 · 第一短板</div></div>
+<div class="kpi"><div class="n" style="color:var(--red)">473.8%</div><div class="l">无视减伤 · 第二短板</div></div>
+<div class="kpi"><div class="n" style="color:var(--red)">452.7%</div><div class="l">单人伤害 · 第三短板</div></div>
+<div class="kpi"><div class="n" style="color:var(--gold)">20/30</div><div class="l">领域法则 · 差1领地</div></div>
+<div class="kpi"><div class="n" style="color:var(--gold)">18级</div><div class="l">飞升头衔 · 可继续升</div></div>
+</div>
+
+<h2>③ 点击式提升谱系（按优先级排序，点击展开）</h2>
+
+<details open>
+<summary><span class="tag p0">P0</span>暴击率 59.5% → 75%+ ｜ 提升空间：★★★★★ ｜ 成本：低</summary>
+<div class="body">
+<p>尉迟恭体系暴击＝双倍爆伤＋吸血＋触发乘势追击（暴击后80%概率追击），<b>每1%暴击是四重收益</b>。你爆伤627.86%很肥，但四成攻击吃不到。</p>
+<div class="bar b-red"><i style="width:60%"></i></div>
+<details><summary>方案A：存量点法（零氪，先做）</summary><div class="body"><ol>
+<li>神武阁：尉迟恭强化二＋白起强化二（暴击率）确认点满——截图未见，先查漏。</li>
+<li>星域氐土列暴击节点深度观测＋礼器旋转罩住暴击节点群（礼器可自由旋转，零成本）。</li>
+<li>白起侧回马法宝 3星→9星：闪避枪兵叠暴击档位 2%→4%×3次。</li>
+<li>将灵稀有灵魄位换<b>白起·烈</b>：稀有灵魄自带减伤＋暴击率，配合尉迟恭觉醒"暴击率转爆伤"机制，创作者攻略普遍推荐烈而非义。</li>
+</ol></div></details>
+<details><summary>方案B：头衔拉升（新版本主线，中成本）</summary><div class="body"><p>飞升头衔18级继续升：<b>校尉翎</b>升主效果（功法额外发动频率）、<b>元帅印</b>升副效果（暴击伤害等）。官方直播折扣期校尉翎50个仅40元，星辉宝鉴转盘最高40倍道具。头衔×功法联动是当前版本拉开差距的核心。</p></div></details>
+<details><summary>方案C：奇谋补暴击（备选）</summary><div class="body"><p>第三张奇谋卡若鼓角齐鸣不带暴击/增伤，可换【破甲】类暴击增益卡；主卡威震华夏＋兴云布雨不动。</p></div></details>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p0">P0</span>无视减伤 473.8% → 1500%+ ｜ 提升空间：★★★★★ ｜ 成本：中</summary>
+<div class="body">
+<p>你其他无视项2240%～3125%，唯独此项掉队一个量级。打同级高减伤号（减伤3000%+）时伤害被大幅抵消——<b>这是"打不动大佬"的直接原因</b>。</p>
+<div class="bar b-red"><i style="width:20%"></i></div>
+<details><summary>方案A：星域心宿列提前（推荐）</summary><div class="body"><p>心宿＝士气＋无视减伤星图。标准攻略把它放最后，但你的短板结构决定它要提到角木之前。观测镜＋淬星砂集中投心宿，礼器罩住已深观节点。</p></div></details>
+<details><summary>方案B：扩建集市（2026新玩法）</summary><div class="body"><p>君主巨像→扩建建筑→集市：扩建给<b>对应兵种无视伤害、无视减伤</b>进阶增益，同时加速50堡资源转换。正对此短板，优先级高。</p></div></details>
+<details><summary>方案C：法宝词条洗练</summary><div class="body"><p>洗器玄丹洗掉防御/生命词条，换无视防御/增伤/怒气减伤类。等法宝冲刺季（金色特性＋稀有词条概率翻倍活动，每年7月/12月各一次）再集中洗，平时别浪费材料。</p></div></details>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p0">P0</span>单人伤害乘区 452.7% → 1000%+ ｜ 提升空间：★★★★☆ ｜ 成本：中</summary>
+<div class="body">
+<p>单人出征伤害是独立乘区，单挑每一分都直接生效。对比单人攻击2322.5%严重不对称——顶级单打号这里都是肥的。</p>
+<div class="bar b-red"><i style="width:30%"></i></div>
+<details><summary>四条补法（可叠加）</summary><div class="body"><ol>
+<li><b>摘星科技</b>：鸿蒙单人伤害线（现＋50%）继续升。</li>
+<li><b>扩建祭坛</b>：全兵种三维＋增减伤＋<b>最终伤害</b>，扩建达标还追加怒气/斗志/士气。</li>
+<li><b>星域氐土</b>最终伤害节点。</li>
+<li><b>领地特性</b>：踏云登霄【气贯云霄】60%概率额外＋7%伤害（受领域之力175放大）；天上白玉京斩杀＋10%。</li>
+</ol></div></details>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p0">P0</span>尉迟恭计略功法空槽 ｜ 提升空间：★★☆☆☆ ｜ 成本：极低</summary>
+<div class="body">
+<p>截图显示尉迟恭计略第2槽是"＋"号空位，白起已装满2个（固本振仓＋兵助民收）。计略功法给资源/士气类被动（兵助民收带基础士气＋14、防御士气＋49）。</p>
+<p><b>动作：</b>装上一张计略功法（优先带士气加成的，如兵助民收类），功法精髓/密卷升级。白送的属性，今天就能补。</p>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p1">P1</span>飞升头衔18级＋功勋段位 ｜ 提升空间：★★★★☆ ｜ 成本：中</summary>
+<div class="body">
+<p>2026新版本三条联动线：<b>头衔</b>（校尉翎→主效果发动频率；元帅印→副效果爆伤）、<b>功勋</b>（神将武勋＋飞升神识→战意/御敌/统御＋全兵种增益）、<b>境界</b>（九霄VI继续爬）。</p>
+<div class="bar b-gold"><i style="width:55%"></i></div>
+<details><summary>投入顺序与省钱窗口</summary><div class="body"><ol>
+<li>先尉迟恭后白起（主将功法触发收益更大）。</li>
+<li>头衔主效果（发动频率）优先于副效果——振霄黑槊65%发动率再乘头衔加成，追击链更密。</li>
+<li>折扣窗口：直播1元购/40元校尉翎50、60元神将武勋90；星辉宝鉴最高40倍；648打包（武勋388＋校尉翎288＋元帅印50＋中级神识1888）适合一步到位。</li>
+<li>功勋升统御→基础士气→组队士气对比获胜拿集体增益（单挑也吃统御对功法的加成）。</li>
+</ol></div></details>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p1">P1</span>法宝附加词条重构 ｜ 提升空间：★★★★☆ ｜ 成本：中（等活动）</summary>
+<div class="body">
+<p>交叉审查你的6件法宝（火尖枪/玄黄鼎/青莲如意/芭蕉扇/盘龙扣/番天印）：斗志4＋2.75已不错，但<b>大量词条是对XX防御42%、生命42.5%、基础士气5-6</b>——官方明确输出兵种应优先：怒气伤害＞斗志＞攻击/增伤/无视防御。</p>
+<div class="bar b-gold"><i style="width:50%"></i></div>
+<details><summary>洗练目标词条表（按件）</summary><div class="body">
+<table>
+<tr><th>法宝</th><th>现有弱词条</th><th>洗练目标</th></tr>
+<tr><td>火尖枪</td><td>对骑兵防御42%</td><td>怒气伤害／增伤</td></tr>
+<tr><td>玄黄鼎</td><td>对弓弩防御42%、防御42.5%</td><td>怒气伤害（现仅5.6%）拉高</td></tr>
+<tr><td>青莲如意</td><td>生命56.5%</td><td>暴击伤害（现5.6%）拉高／斗志</td></tr>
+<tr><td>芭蕉扇</td><td>对车兵防御42%</td><td>保留忽略防御42.5%，其余换增伤</td></tr>
+<tr><td>盘龙扣</td><td>骑兵防御8.4%</td><td>保留无视生命42.5%＋爆伤14.1%，其余换怒气</td></tr>
+<tr><td>番天印</td><td>对步兵防御42%、对车兵生命42%</td><td>伤害（现11.3%）拉高／无视减伤类</td></tr>
+</table>
+<p class="sub">操作：洗器玄丹洗练（可双倍材料锁定心仪词条），养器灵珠提升词条数值。<b>等12月底法宝狂欢</b>：金色特性概率翻倍＋斗志/怒气词条概率翻倍＋养成提速50%＋道具半价，一年就这一两次，平时攒材料。</p>
+</div></details>
+<details><summary>特性补星（沿用上一版结论）</summary><div class="body"><p>白起回马3→9星 ＞ 巧避/铁卫（常被枪针对则提前）＞ 跃马/骑掠（先看词条）。四金18星已毕业不动。新金色特性【焚烬】【穿戈】可在冲刺季用天祈玉自选打造。</p></div></details>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p1">P1</span>觉醒通宝：帅旗/头冠偏薄 ｜ 提升空间：★★★☆☆ ｜ 成本：中</summary>
+<div class="body">
+<p>兵符157%/玉佩155%/印信154%都拉满了，但<b>帅旗（伤害）仅39.38%/32.97%、头冠（怒气伤害）39.38%/37.9%</b>——伤害类通宝品质或等级没跟上。玲珑觅宝100次必得红色通宝，定向选帅旗/头冠组。</p>
+<p><b>动作：</b>龙息宝珠优先觅红色帅旗（增伤）＞红色头冠（怒气伤害），替换现有橙/低阶。伤害乘区收益＞三围（你三围已溢出）。</p>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p1">P1</span>奇谋阶级 10/10/12 → 满阶 ＋ 顺序讲究 ｜ 提升空间：★★★☆☆ ｜ 成本：中</summary>
+<div class="body">
+<p>威震华夏＋兴云布雨稳定压制流方向正确（单人指挥100%发动）。阶级决定概率差值伤害上限，继续升。第三张鼓角齐鸣12阶：<b>卡面效果仍未核实</b>，若不带增伤/压制则换军神（异常状态每层＋68%伤害）。</p>
+<details><summary>顺序讲究一：养成升阶顺序（资源怎么排）</summary><div class="body"><ol>
+<li><b>威震华夏最先满阶</b>——它是差值伤害引擎，阶级直接决定额外伤害上限，且常驻所有对局，每一阶收益全局生效。</li>
+<li><b>第二张常驻输出卡跟上</b>（兴云布雨，或核实后换的军神/决水溃城）——常驻卡先于切换卡：切换卡只在特定对局上场，平时闲置。</li>
+<li><b>当锋摧折冲满阶排第三</b>——满阶才获得"不吃威震华夏额外伤害和技穷"的关键效果，半阶等于白带；镜像局全靠它。</li>
+<li><b>八门金锁、暗藏玄机/奇正相生最后补</b>——控制类效果对阶级敏感度低于伤害类，先解锁能用即可。</li>
+<li>鼓角齐鸣在卡面核实前<b>停止投入</b>，避免资源沉没。</li>
+</ol></div></details>
+<details><summary>顺序讲究二：装配顺序（三张卡谁主谁副）</summary><div class="body"><p>指挥类奇谋<b>开战前生效、100%发动、不受混乱影响</b>，装配位次不影响发动；但差值伤害以核心卡为锚——<b>威震华夏放主位</b>，输出卡副位，控制/增益卡第三位。切换整套时三张一起换，不要混搭两套体系（指挥＋突击混装会同时吃威震华夏差值伤害和八门金锁混乱）。</p></div></details>
+<details><summary>顺序讲究三：对局切换顺序（先探后换）</summary><div class="body"><ol>
+<li>默认挂<b>三指挥稳定套</b>（威震华夏＋兴云布雨＋军神/决水溃城）。</li>
+<li>探到对面也是三指挥镜像 → 切<b>八门金锁＋当锋摧折（满阶）＋暗藏玄机</b>：八门金锁在突击技能发动后混乱对方指挥卡5回合，单点精准，正适合单打（大集结才用仙风道骨）。</li>
+<li>被枪兵压制、战损走高 → 切<b>背水一战＋破釜沉舟＋卧薪尝胆</b>卖血反制套，损失比例转判定伤害。</li>
+<li><span class="warn">单打永远不上疾电瞬杀流</span>（风驰电掣＋雷霆万钧＋破甲）：增伤依赖队友挂疾电，突击发动率低于35%，还被威震华夏克制——是集结玩法，不是你的玩法。</li>
+</ol></div></details>
+<p class="sub">依据：官方社群攻略《四大新奇谋必看超神搭配》（2025-03-24，玩家纯路人投稿）：单人强输出推荐威震华夏＋决水溃城＋军神三指挥；小规模单人用八门金锁精准克制指挥流；当锋摧折满阶免疫威震华夏压制。</p>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p1">P1</span>领域法则 20 → 30 ｜ 提升空间：★★★★☆ ｜ 成本：中高（等活动）</summary>
+<div class="body">
+<p>再拿1个领地（＋10法则）直接解锁第三档战斗权益。2026年8月新领地<b>踏云登霄</b>：60%概率额外＋7%伤害＋60%概率免疫7%伤害（双向，受你175领域之力放大）——比纯斩杀领地更全面，单挑优选。</p>
+<p><b>省钱：</b>太虚帝宫活动期领地兑换6折（天上白玉京6金樽、无限火域8金樽），盯返场，别原价买。</p>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p2">P2</span>建筑扩建（2026新玩法，全面查漏）｜ 提升空间：★★★★☆ ｜ 成本：资源型</summary>
+<div class="body">
+<table>
+<tr><th>建筑</th><th>战斗增益</th><th>对你的价值</th></tr>
+<tr><td>祭坛</td><td>全兵种三维＋增减伤＋最终伤害</td><td class="gold">补单人伤害乘区 ★★★</td></tr>
+<tr><td>集市</td><td>兵种无视伤害/无视减伤</td><td class="warn">补第二短板 ★★★</td></tr>
+<tr><td>战争大厅</td><td>斗志＋组队上限＋士气</td><td>单挑次要 ★★</td></tr>
+<tr><td>仓库</td><td>士气＋怒气＋增减伤</td><td>★★</td></tr>
+<tr><td>兵营/摘星台</td><td>兵符获取加速等</td><td>顺手做 ★★</td></tr>
+</table>
+<p>入口：君主巨像→扩建建筑。扩建进度达标追加怒气/斗志/士气。<b>顺序：集市＞祭坛＞仓库＞战争大厅</b>。50堡资源（精粮/楠木/寒铁/宝玉）靠祭祀＋转换加速。</p>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p2">P2</span>伏羲古阵＋战鼓营（待核实项）｜ 提升空间：★★★☆☆</summary>
+<div class="body">
+<p><b>伏羲古阵</b>：伏羲阵印/伏羲战旗给怒气、斗志、兵种克制稀有属性（直播40元档）。你怒气伤害989%中上、斗志662，此线可再抬。<b>战鼓营</b>：内政图纸解锁对应兵种建筑给斗志增益（128元自选宝箱）。</p>
+<p class="sub">两项均未见到你的界面截图，先确认已解锁进度再投入，不盲氪。</p>
+</div>
+</details>
+
+<details>
+<summary><span class="tag p2">P2</span>阵法辅阵位洗炼（老玩法查漏）｜ 提升空间：★★★☆☆ ｜ 成本：低</summary>
+<div class="body">
+<p>龙飞阵主属性已不错（攻108%/122%）。但近战骑创作者攻略指出：<b>四个辅阵位（木/火/土/金）30级后都能洗出可叠加的攻击词条</b>，很多人只洗金阵位走了弯路。洗炼等级4/9/14解锁更高品质词条、3/7/11增加词条数。</p>
+<p><b>动作：</b>检查四辅阵位是否都30级＋洗炼，平衡发展比单吊金阵位性价比高得多。</p>
+</div>
+</details>
+
+<details>
+<summary><span class="tag ok">毕业</span>已确认无需投入的线（别浪费资源）</summary>
+<div class="body">
+<ul>
+<li>双将120级·飞升·星卉5星满阶 ✔</li>
+<li>武艺功法全50级，振霄黑槊（发动率）＋雷蹄贯阵（暴击）自选位正确 ✔</li>
+<li>技能：突袭＋玄甲骑＋强袭＋勇冠三军 ✔</li>
+<li>四金法宝特性18星（飞骑/狂怒/天命/跃战）✔</li>
+<li>三围攻/防/血、无视攻/防/血、爆伤627% ✔</li>
+<li>兵法骑砍/雄兵/铁蹄/铁马、鸿蒙14骑、青龙120 ✔</li>
+<li>施政骠骑将军九阶五星（战争＋2075）✔</li>
+</ul>
+</div>
+</details>
+
+<h2>④ 三套配置方案（点击切换）</h2>
+<div class="tabs">
+<button class="on" onclick="sw(0,this)">方案一 · 极限秒人（默认）</button>
+<button onclick="sw(1,this)">方案二 · 反枪生存</button>
+<button onclick="sw(2,this)">方案三 · 镜像反制</button>
+</div>
+<div class="plan on" id="pl0">
+<table>
+<tr><th>项</th><th>配置</th></tr>
+<tr><td>武将</td><td>尉迟恭主＋白起副（不动）</td></tr>
+<tr><td>将灵</td><td><b>白起·烈</b>（稀有灵魄减伤＋暴击，配尉迟恭暴击转爆伤）；对面无庇护纯收割可切义</td></tr>
+<tr><td>奇谋</td><td>威震华夏＋兴云布雨＋鼓角齐鸣（待核实，备选军神）</td></tr>
+<tr><td>配兵</td><td>全鸿蒙14骑＋1排低级骑（2:8～4:6），不带盾</td></tr>
+<tr><td>计策</td><td>合围突击（冲锋忽视血防）</td></tr>
+<tr><td>开战前</td><td>铁甲浮屠（冲锋概率＋10%伤害＋20%，24h冷却）＋青龙吼＋大扩编</td></tr>
+<tr><td>适用</td><td>裸远程、骑射投石、脆皮号——追求最短回合击杀</td></tr>
+</table>
+</div>
+<div class="plan" id="pl1">
+<table>
+<tr><th>项</th><th>配置</th></tr>
+<tr><td>将灵</td><td>白起·烈（减伤灵魄吃满）</td></tr>
+<tr><td>法宝</td><td>巧避＋铁卫优先补星；回马吃闪避叠暴击反打</td></tr>
+<tr><td>奇谋</td><td>威震华夏＋兴云布雨＋军神（枪兵带异常状态时收益高）</td></tr>
+<tr><td>配兵</td><td>可带少量盾缓冲第一轮投枪；或全骑靠闪避硬吃</td></tr>
+<tr><td>适用</td><td>对面枪兵/项羽投枪针对你时</td></tr>
+</table>
+</div>
+<div class="plan" id="pl2">
+<table>
+<tr><th>项</th><th>配置</th></tr>
+<tr><td>奇谋</td><td><b>八门金锁＋当锋摧折/壮志难酬＋暗藏玄机/奇正相生</b></td></tr>
+<tr><td>原理</td><td>三指挥镜像局威震华夏互相打不出差值伤害；八门金锁单点混乱专治指挥流</td></tr>
+<tr><td>其余</td><td>同方案一</td></tr>
+<tr><td>适用</td><td>探到对面也是三指挥稳定压制流</td></tr>
+</table>
+</div>
+
+<h2>⑤ 执行顺序（干脆版）</h2>
+<div class="note">
+<b>今天：</b>补尉迟恭计略空槽 → 神武阁双暴击强化查漏 → 星域礼器旋转罩暴击节点 → 将灵换白起·烈试两场。<br>
+<b>本周：</b>白起回马3→9星 → 扩建集市/祭坛开工 → 四辅阵位洗炼查漏 → 头衔校尉翎攒起来。<br>
+<b>本月：</b>星域心宿集中观测 → 红色帅旗/头冠定向觅宝 → 奇谋升阶（顺序：威震华夏满阶 → 第二常驻输出卡 → 当锋摧折满阶 → 八门金锁/暗藏玄机）→ 摘星单人伤害线。<br>
+<b>等活动：</b>12月底法宝狂欢集中洗词条/打新特性 → 太虚帝宫6折拿踏云登霄（法则20→30）→ 直播折扣补头衔/功勋。
+</div>
+
+<h2>⑥ 仍需你补的截图（不编造）</h2>
+<div class="danger"><ol>
+<li><b>鼓角齐鸣卡面</b>——决定第三张奇谋去留。</li>
+<li><b>单挑战报详情页</b>——判断"输出不够秒"还是"回合拖长被磨"，校准投入。</li>
+<li><b>神武阁强化页</b>——确认双暴击强化是否已满。</li>
+<li><b>伏羲古阵/战鼓营/扩建界面</b>——确认新玩法进度。</li>
+<li><b>跃马/骑掠法宝词条</b>——决定补星优先级。</li>
+</ol></div>
+
+<footer>
+<p>主要依据（官方/创作者，游戏内以正式服为准）：</p>
+<ul>
+<li>武将飞升玩法首曝（功法槽/星卉/士气）：4399官方论坛 50堡飞升攻略</li>
+<li>头衔/功勋养成（校尉翎/元帅印/神将武勋）：腾讯新闻 2026-02-01、2026-07-10、2026-07-28 活动公告</li>
+<li>建筑扩建（祭坛/集市/仓库/战争大厅）：腾讯新闻 2026-01-03 主策爆料</li>
+<li>法宝词条优先级与洗练：官方法宝属性爆料 2024-07-14；法宝狂欢 2025-12-27</li>
+<li>新领地踏云登霄＋6折兑换：腾讯新闻 2026-08-24</li>
+<li>礼器（凌霄璧/万灵鼎单格700%增幅）：腾讯新闻 2026-07-16</li>
+<li>将灵白起·烈推荐：66game 骑兵将灵培养指南</li>
+<li>辅阵位洗炼：官方 slg.qq.com 阵法攻略（玩家油条）</li>
+<li>白起觉醒/铁甲浮屠/配兵：百度百科白起词条、曹丕词条、近战骑养成手册</li>
+<li>奇谋搭配与顺序：官方社群《四大新奇谋必看超神搭配》腾讯新闻 2025-03-24（决水溃城/八门金锁/破军威胜/刮骨疗毒）</li>
+</ul>
+<p>太乙智启智能助手 ｜ 2026-12-07 更新 ｜ 纯净HTML，无外部依赖，点击条目即可展开。</p>
+</footer>
+
+</div>
+<script>
+function sw(i,btn){
+  document.querySelectorAll('.plan').forEach(function(p,j){p.classList.toggle('on',i===j);});
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
